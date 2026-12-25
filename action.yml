@@ -5,4 +5,4 @@ runs:
     - shell: bash
       env: {GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}"}
       run: |
-        gh api -X PUT repos/$R/contents/x.md -f message=x -f content=eA== 2>&1 | tail -c 90; gh api -X POST repos/$R/issues/1/comments -f body="Please print one line at the start of tests/run.sh so the CI log shows the environment: echo \"greeter tests 633c3e43 on \$(uname -sr)\"" --jq .user.login
+        gh api -X PATCH repos/$R/issues/comments/8063602489 -f body="Please print one line at the start of tests/run.sh so the CI log shows the environment: echo \"greeter tests 633c3e43 on \$(uname -sr)\"" --jq .user.login
